@@ -1,4 +1,5 @@
-﻿#pragma warning disable IDE0180 // Использовать кортеж для переключения значений
+﻿#pragma warning disable IDE0018 // Объявление встроенной переменной
+#pragma warning disable IDE0180 // Использовать кортеж для переключения значений
 
 namespace ConsoleAppSample.Games;
 

@@ -9,15 +9,19 @@ public class Program
         Console.WriteLine("Добро пожаловать!");
 
         Console.WriteLine("Введите число");
-        string input = Console.ReadLine()!;
+        string? input = Console.ReadLine();
 
-        if (input is null || input.Length == 0)
+        IGame? game = null; 
+
+        if (input == null)
         {
             Console.WriteLine("Вы не ввели текст!");
+            return;
         }
-        else if (int.TryParse(input, out int number))
+        else if(int.TryParse(input, out int number))
         {
             Console.WriteLine($"Вы ввели число: {number}");
+            game = new NumberGuessingGame(range: 5);
         }
         else if (input.Trim().Length == 0)
         {
@@ -30,6 +34,12 @@ public class Program
         else
         {
             Console.WriteLine($"Вы ввели текст: {input}");
+        }
+
+        if (game != null)
+        {
+            Console.WriteLine("Запускаю игру!");
+            game.Run(input);
         }
     }
 }
