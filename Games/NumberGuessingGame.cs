@@ -1,30 +1,37 @@
-﻿#pragma warning disable IDE0018 // Объявление встроенной переменной
-#pragma warning disable IDE0180 // Использовать кортеж для переключения значений
+﻿namespace ConsoleAppSample.Games;
 
-namespace ConsoleAppSample.Games;
-
-public class NumberGuessingGame(int range) : IGame
+public class NumberGuessingGame(int range, uint attempts) : IGame
 {
     private readonly int range = range;
+    private readonly uint attempts = attempts;
 
     public bool Run(string text)
     {
-
         if (!int.TryParse(text, out int number))
         {
             PrintNotANumberText();
             return false;
         }
 
-        int min = number - range, max = number + range;
-        int target, input;
+        int range = this.range;
 
-        if (range < 0)
+        if (range < 0) range = -range;
+
+        int min = number - range;
+        int max = number + range;
+
+        if (min > number)
         {
-            int temp = min;
-            min = max;
-            max = temp;
+            min = int.MinValue;
+            max = int.MinValue + range * 2;
         }
+        else if (max < number)
+        {
+            max = int.MaxValue;
+            min = int.MaxValue - range * 2;
+        }
+
+        int target, currentAttempt = 0;
 
         if (Random.Shared.Next(0, 2) == 0)
         {
@@ -39,7 +46,7 @@ public class NumberGuessingGame(int range) : IGame
 
         while (true)
         {
-            if (!int.TryParse(Console.ReadLine(), out input))
+            if (!int.TryParse(Console.ReadLine(), out int input))
             {
                 PrintNotANumberText();
                 return false;
@@ -47,7 +54,7 @@ public class NumberGuessingGame(int range) : IGame
 
             if (input == target)
             {
-                Console.WriteLine($"Вы угадали! Это было число: {target}.");
+                Console.WriteLine($"Вы угадали! Это было число: {target}. Попыток использовано: {currentAttempt}.");
                 return true;
             }
 
@@ -57,7 +64,20 @@ public class NumberGuessingGame(int range) : IGame
                 return false;
             }
 
-            Console.WriteLine("Вы не угадали. Попробуйте ещё раз!");
+            currentAttempt++;
+            if (currentAttempt + 1 == attempts)
+            {
+                Console.WriteLine("Вы не угадали. Осталась последняя попытка!");
+            }
+            else if (currentAttempt >= attempts)
+            {
+                Console.WriteLine("Вы проиграли. Попыток больше не осталось!");
+                return false;
+            }
+            else
+            {
+                Console.WriteLine($"Вы не угадали. Попыток осталось: {attempts - currentAttempt}. Попробуйте ещё раз!");
+            }
         }
     }
 
