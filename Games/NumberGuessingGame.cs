@@ -10,7 +10,7 @@ public class NumberGuessingGame(int range) : IGame
     public bool Run(string text)
     {
 
-        if (int.TryParse(text, out int number))
+        if (!int.TryParse(text, out int number))
         {
             PrintNotANumberText();
             return false;
@@ -35,11 +35,11 @@ public class NumberGuessingGame(int range) : IGame
             target = Random.Shared.Next(number, max) + 1;
         }
 
-        Console.WriteLine($"Я загадал число от {min} до {max} и это не {number}.\nПопробуй угадать!");
+        Console.WriteLine($"Я загадал число от {min} до {max} и это точно не {number}.\nПопробуй угадать!");
 
         while (true)
         {
-            if (int.TryParse(text, out input))
+            if (!int.TryParse(Console.ReadLine(), out input))
             {
                 PrintNotANumberText();
                 return false;
@@ -47,13 +47,13 @@ public class NumberGuessingGame(int range) : IGame
 
             if (input == target)
             {
-                Console.WriteLine($"Вы угадали! Это было число {target}.");
+                Console.WriteLine($"Вы угадали! Это было число: {target}.");
                 return true;
             }
 
             if (input < min || input > max)
             {
-                Console.WriteLine($"Вы вышли за пределы! Надеюсь вы будете точнее в туалете. Это было число {target}.");
+                Console.WriteLine($"Вы вышли за пределы! Надеюсь хотя бы в туалете вы будете точнее. А число было: {target}.");
                 return false;
             }
 
