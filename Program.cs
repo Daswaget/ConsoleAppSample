@@ -21,7 +21,7 @@ public class Program
         }
         else if (input.Trim().Length == 0)
         {
-            Console.WriteLine($"Вы ввели пытались ввести текст, но, к сожалению, вы этого не осилили!");
+            Console.WriteLine($"Вы пытались ввести текст, но, к сожалению, не осилили этого!");
         }
         else if (input.Length == 1)
         {
