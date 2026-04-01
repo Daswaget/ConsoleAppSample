@@ -1,4 +1,6 @@
-﻿namespace ConsoleAppSample;
+﻿using ConsoleAppSample.Games;
+
+namespace ConsoleAppSample;
 
 public class Program
 {
