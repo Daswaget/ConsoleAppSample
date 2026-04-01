@@ -17,6 +17,10 @@ public class Program
         {
             Console.WriteLine($"Вы ввели число: {number}");
         }
+        else if (input.Trim().Length == 0)
+        {
+            Console.WriteLine($"Вы ввели пытались ввести текст, но, к сожалению, вы этого не осилили!");
+        }
         else if (input.Length == 1)
         {
             Console.WriteLine($"Вы ввели символ: {input}");
